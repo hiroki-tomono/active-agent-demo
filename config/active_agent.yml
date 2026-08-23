@@ -1,6 +1,8 @@
 development:
-  openai:
-    service: "OpenAI"
-    api_key: <%= Rails.application.credentials.dig(:openai, :api_key) %>
-    model: "gpt-4o-mini"
-    temperature: 0.7
+  ollama:
+    service: "Ollama"
+    model: <%= ENV.fetch("OLLAMA_MODEL", "llama3.2:1b") %>
+    base_url: <%= ENV.fetch("OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1") %>   # api_key は不要
+    temperature: 0.3
+    # 小さいモデルが同じ文を繰り返して止まらなくなることがあるので上限を入れる
+    max_tokens: 400
