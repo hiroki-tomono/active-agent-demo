@@ -1,0 +1,13 @@
+# 本題:プロバイダの設定ファイル。database.yml と同じ感覚で 1 枚増えるだけ。
+#
+# Ollama プロバイダは OpenAI 互換 API を叩く実装なので、
+# base_url を Ollama に向けるだけで動く。api_key は不要
+# (gem 側の既定値 "ollama" が入る)。
+development:
+  ollama:
+    service: "Ollama"
+    model: <%= ENV.fetch("OLLAMA_MODEL", "llama3.2:1b") %>
+    base_url: <%= ENV.fetch("OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1") %>
+    temperature: 0.3
+    # 小さいモデルが同じ文を繰り返して止まらなくなることがあるので上限を入れる
+    max_tokens: 400

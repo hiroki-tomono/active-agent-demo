@@ -1,0 +1,25 @@
+{
+  "name": "inquiry_classification",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "category": {
+        "type": "string",
+        "enum": ["請求", "不具合", "使い方", "その他"],
+        "description": "問い合わせの種類"
+      },
+      "urgency": {
+        "type": "string",
+        "enum": ["高", "中", "低"],
+        "description": "緊急度"
+      },
+      "reason": {
+        "type": "string",
+        "description": "その分類にした理由を日本語 1 文で"
+      }
+    },
+    "required": ["category", "urgency", "reason"],
+    "additionalProperties": false
+  }
+}

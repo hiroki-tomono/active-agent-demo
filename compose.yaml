@@ -1,0 +1,47 @@
+name: active-agent-demo
+
+services:
+  # ローカル LLM 本体。OpenAI 互換 API を 11434 番で提供する
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-models:/root/.ollama
+    ports:
+      # Ollama も host から直接叩けるようにしておく(curl での確認用)
+      - "${OLLAMA_PORT:-11434}:11434"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # モデルを 1 回だけ pull して終了するワンショットのコンテナ
+  pull-model:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command: ['ollama pull "${OLLAMA_MODEL:-llama3.2:1b}"']
+
+  # Active Agent を載せた Rails アプリ
+  app:
+    build: .
+    depends_on:
+      pull-model:
+        condition: service_completed_successfully
+    environment:
+      RAILS_ENV: development
+      OLLAMA_BASE_URL: http://ollama:11434/v1
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-llama3.2:1b}"
+    ports:
+      # ホスト側のポートは APP_PORT で変更できる(既定 3080。Rails 開発サーバの 3000 と衝突しないため)
+      - "${APP_PORT:-3080}:3000"
+    # ソースをマウントしておくと、当日 .erb を書き換えてリロードするだけで挙動が変わる
+    volumes:
+      - .:/app
+
+volumes:
+  ollama-models:
