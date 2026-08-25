@@ -1,0 +1,17 @@
+{
+  "name": "summary_schema",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "summary":  { "type": "string", "description": "30 字以内の要約" },
+      "keywords": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "本文中の重要語を 3 つまで"
+      }
+    },
+    "required": ["summary", "keywords"],
+    "additionalProperties": false
+  }
+}

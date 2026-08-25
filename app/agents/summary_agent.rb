@@ -11,6 +11,11 @@ class SummaryAgent < ApplicationAgent
     }
   }
 
+  def summarize
+    @text = params[:text]
+    prompt(response_format: { type: :json_schema, json_schema: "summary_schema" })
+  end
+
   def summarize_article
     prompt(
       message: "記事 #{params[:article_id]} を 30 字以内で要約してください",
