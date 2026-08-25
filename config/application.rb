@@ -6,6 +6,10 @@ require "action_controller/railtie"
 require "action_view/railtie"
 require "active_job/railtie"
 
+# Active Agent の railtie。config/active_agent.yml を読み、
+# app/agents / app/views/agents を有効にする
+require "active_agent/railtie"
+
 module Demo
   class Application < Rails::Application
     config.load_defaults 8.0
